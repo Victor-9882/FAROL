@@ -6,12 +6,12 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "defusedxml>=0.7.1",
-    "django-axes>=9.0,<10",
+    "django-axes>=9.1.0,<10",
     "django>=5.2,<5.3",
     "django-environ>=0.12",
     "openpyxl>=3.1.5",
     "psycopg[binary]>=3.2",
-    "pyyaml>=6.0",
+    "pyyaml>=6.0.4",
 ]
 
 [dependency-groups]
@@ -19,7 +19,7 @@ dev = [
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
     "pytest-django>=4.14.0",
-    "ruff>=0.17.3",
+    "ruff>=0.17.6",
 ]
 
 # Aplicação Django, não uma biblioteca: o uv não instala o projeto como pacote.
