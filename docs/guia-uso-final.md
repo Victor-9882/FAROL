@@ -11,7 +11,8 @@ Mantenha as planilhas reais na pasta restrita do Drive e envie-as pelo ambiente 
 ## 1. Entrar no FAROL
 
 1. Abra o endereço da aplicação, digite seu nome de usuário e sua senha e clique em **Entrar**. Se recebeu um link de primeiro acesso, abra-o, escolha sua senha e clique em **Salvar senha** antes de entrar.
-2. Confira seu nome e perfil no cabeçalho. Use **Sair** ao terminar, especialmente em um computador compartilhado.
+2. No primeiro acesso, e sempre que o termo mudar, o FAROL mostra o **Termo de Uso**. Leia e clique em **Li e aceito** para continuar; **Não aceito e quero sair** encerra a sessão. Para reler o termo depois, use **Termo de Uso** no menu.
+3. Confira seu nome e perfil no cabeçalho. Use **Sair** ao terminar, especialmente em um computador compartilhado.
 
 | Perfil no cabeçalho | Acesso |
 | --- | --- |

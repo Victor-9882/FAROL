@@ -20,6 +20,7 @@ Implementação física do Diagrama de Classes e do DER do Relatório Descritivo
 | `core.RegistroAlteracao` | **nova** | Auditoria: autor, data, campo, valor anterior e novo (NF009); reutilizada por RF008 e RF018 |
 | `core.RegistroImportacao` | **nova** | Trilha de uploads: quem importou, quando e o resumo (NF007, NF009) |
 | `core.PendenciaImportacao` | **nova** | Linha importada sem aluno correspondente, à espera de associação manual (RN003, NF006) |
+| `core.AceiteTermo` | **nova** | Aceite do Termo de Uso: usuário, versão e data; um por usuário e versão (RF024, RN015) |
 | `inteligencia.RegraAlerta` | (só no Diagrama de Classes) | Uma regra ativa por tipo; limiares no banco (RF018) |
 
 ## Garantias
@@ -208,6 +209,14 @@ Em todas as três, uma pendência já associada vale para o aluno escolhido nas 
 - **Auditoria (NF009):** criar não gera `RegistroAlteracao`, pois autor e data já ficam em `usuario` e `criado_em`. Mudar o desfecho grava uma linha (campo `desfecho`, valores anterior e novo, autor), sem texto livre.
 - **Depois de criada:** só o desfecho muda; desfecho definido pode trocar de valor, mas não volta a pendente. Sem exclusão (NF007).
 - **RN012:** registrar não altera a situação do aluno nem o alerta; a tela avisa que a intervenção não é punição.
+
+## Termo de Uso (RF024, RN015, #97)
+
+- **Texto:** `docs/termo-de-uso.md`, versionado com o código. A versão vigente é `core.termo.VERSAO_VIGENTE`; subir a versão (junto com a linha de versão do documento) faz todos os usuários aceitarem de novo no próximo acesso.
+- **`core.AceiteTermo`** (`HistoricoPreservado`): `usuario`, `versao` e `data`, único por usuário e versão. Não vem da SM #41: a tabela atende ao RF024, incluído no Documento de Requisitos v2.0.
+- **Bloqueio (`web.termo.TermoDeUsoMiddleware`):** depois do `LoginRequiredMiddleware`, o usuário autenticado sem aceite da versão vigente só alcança `termo-de-uso/` e a saída, inclusive no admin. Rotas públicas (`@login_not_required`) seguem abertas. Recusar encerra a sessão.
+- **Auditoria (NF009):** o aceite grava um `RegistroAlteracao` do usuário (campo `termo_de_uso`, versão anterior e nova), que aparece no histórico da conta. Aceitar de novo a mesma versão não grava nada.
+- **Testes:** `tests/conftest.py` desliga a exigência (`TERMO_DE_USO_OBRIGATORIO = False`) para os demais testes, que entram com `force_login`; `tests/test_termo_de_uso.py` a liga.
 
 ## Suposições a confirmar
 

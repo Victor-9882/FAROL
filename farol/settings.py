@@ -53,6 +53,7 @@ MIDDLEWARE = [
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.auth.middleware.LoginRequiredMiddleware",  # NF014: negar por padrão
+    "web.termo.TermoDeUsoMiddleware",  # RF024: aceite do Termo de Uso antes de qualquer tela
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "axes.middleware.AxesMiddleware",  # por último, como o django-axes exige
@@ -91,6 +92,10 @@ AUTH_USER_MODEL = "core.Usuario"
 LOGIN_URL = "web:login"
 LOGIN_REDIRECT_URL = "web:inicio"
 LOGOUT_REDIRECT_URL = "web:login"
+
+# RF024: o uso exige o aceite da versão vigente do Termo de Uso. Não é configurável por
+# ambiente de propósito; só a suíte de testes o desliga (tests/conftest.py).
+TERMO_DE_USO_OBRIGATORIO = True
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
