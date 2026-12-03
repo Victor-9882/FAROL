@@ -79,6 +79,9 @@
     .medidor::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: #6b7686; }
     .medidor span { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: var(--cor-g, #6b7686); }
     .escala { display: flex; justify-content: space-between; font-size: .75rem; color: var(--suave); }
+    /* Termo de Uso (RF024). */
+    .termo { max-width: 760px; } .termo h1 { margin-top: .25rem; } .termo ul { padding-left: 1.2rem; }
+    form.aceite { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: 1rem 0; }
     @media (max-width: 600px) { th, td { padding: .35rem .3rem; font-size: .92rem; } .cartao .valor { font-size: 1.5rem; } }
   </style>
 </head>
@@ -86,7 +89,7 @@
   <header>
     <strong>FAROL</strong>
     {% if user.is_authenticated %}
-      <nav>
+      {% block navegacao %}<nav>
         <a href="{% url 'web:inicio' %}">Painel</a>
         <a href="{% url 'web:indicadores' %}">Indicadores</a>
         <a href="{% url 'web:regras' %}">Regras</a>
@@ -98,7 +101,8 @@
         <a href="{% url 'web:auxilios' %}">Auxílios</a>
         <a href="{% url 'web:intervencoes' %}">Intervenções</a>
         <a href="{% url 'web:usuarios' %}">Usuários</a>{% endif %}
-      </nav>
+        <a href="{% url 'web:termo_de_uso' %}">Termo de Uso</a>
+      </nav>{% endblock %}
       <form method="post" action="{% url 'web:logout' %}">
         {% csrf_token %}
         <span>{{ user.get_full_name|default:user.username }} · {{ user.get_perfil_display }}</span>

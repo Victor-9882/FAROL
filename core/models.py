@@ -55,6 +55,29 @@ class Usuario(AbstractUser):
         return self.perfil == self.Perfil.DIRETOR
 
 
+class AceiteTermo(HistoricoPreservado):
+    """Aceite de uma versão do Termo de Uso por um usuário (RF024, RN015).
+
+    Um aceite por usuário e versão. O texto e a versão vigente ficam em `core.termo`.
+    Como todo histórico, o aceite nunca é excluído (NF007).
+    """
+
+    usuario = models.ForeignKey(Usuario, on_delete=models.PROTECT, related_name="aceites_termo")
+    versao = models.CharField("versão do termo", max_length=20)
+    data = models.DateTimeField("data do aceite")
+
+    class Meta:
+        verbose_name = "aceite do Termo de Uso"
+        verbose_name_plural = "aceites do Termo de Uso"
+        ordering = ["-data", "-id"]
+        constraints = [
+            models.UniqueConstraint(fields=["usuario", "versao"], name="um_aceite_por_versao"),
+        ]
+
+    def __str__(self):
+        return f"{self.usuario_id} aceitou a versão {self.versao}"
+
+
 # --- Gestão de Alunos ----------------------------------------------------------------
 
 

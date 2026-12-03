@@ -13,6 +13,7 @@ from . import (
     redacoes,
     regras,
     simulados,
+    termo,
     views,
 )
 
@@ -36,6 +37,7 @@ urlpatterns = [
     path("regras/<slug:tipo>/", regras.editar, name="regra_editar"),
     path("entrar/", views.Login.as_view(), name="login"),
     path("sair/", views.Logout.as_view(), name="logout"),
+    path("termo-de-uso/", termo.termo_de_uso, name="termo_de_uso"),
     path("usuarios/", views.usuarios, name="usuarios"),
     path("usuarios/novo/", views.usuario_novo, name="usuario_novo"),
     path("usuarios/<int:pk>/", views.usuario_editar, name="usuario_editar"),

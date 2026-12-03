@@ -15,6 +15,13 @@ def _suite_por_http(settings):
     settings.SECURE_SSL_REDIRECT = False
 
 
+@pytest.fixture(autouse=True)
+def _termo_de_uso_ja_aceito(settings):
+    """O aceite do Termo de Uso (RF024) fica fora do caminho dos demais testes, que entram
+    com `force_login` direto nas telas. tests/test_termo_de_uso.py liga a exigência."""
+    settings.TERMO_DE_USO_OBRIGATORIO = False
+
+
 @pytest.fixture
 def diretor(db):
     return get_user_model().objects.create_user(

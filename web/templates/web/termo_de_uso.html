@@ -1,0 +1,26 @@
+{% extends "web/base.html" %}
+{% block titulo %}Termo de Uso · FAROL{% endblock %}
+{% block navegacao %}{% if aceito %}{{ block.super }}{% endif %}{% endblock %}
+{% block conteudo %}
+  {% if not aceito %}
+    <p class="indicativo">
+      Para usar o FAROL, leia e aceite o Termo de Uso{% if ultimo_aceite %}, que mudou desde a
+      versão {{ ultimo_aceite.versao }} que você aceitou{% endif %}.
+    </p>
+  {% endif %}
+  <article class="termo cartao">
+    {{ texto }}
+  </article>
+  {% if aceito %}
+    <p class="suave">
+      Você aceitou a versão {{ ultimo_aceite.versao }} em {{ ultimo_aceite.data|date:"d/m/Y \à\s H:i" }}.
+    </p>
+  {% else %}
+    <form method="post" class="aceite">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      <button type="submit" name="acao" value="aceitar">Li e aceito a versão {{ versao }}</button>
+      <button type="submit" name="acao" value="recusar">Não aceito e quero sair</button>
+    </form>
+  {% endif %}
+{% endblock %}
